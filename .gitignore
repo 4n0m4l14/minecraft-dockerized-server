@@ -1,0 +1,10 @@
+# Minecraft Data (World, Logs, etc.)
+data/
+mods/
+
+# Configuration Secrets
+.env
+
+# System Files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+[Unit]
+Description=Minecraft Server Service (Docker)
+# For user services, we can't depend directly on system docker.service easily without privileges,
+# but usually it's fine. We rely on the container restart policy mostly, this is just to bring 'up'
+# the compose project on boot.
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/minecraftDockerizedServer
+# Use standard docker compose commands
+ExecStart=/usr/bin/docker compose up
+ExecStop=/usr/bin/docker compose down
+Restart=always
+
+[Install]
+WantedBy=default.target
